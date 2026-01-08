@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - LendSafe</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 420px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #c0392b;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #e43f3f;
+        }
+
+        .warning {
+            font-size: 13px;
+            color: #777;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Delete Your LendSafe Account</h2>
+
+    <p>
+        This request will permanently delete your LendSafe account,
+        including trust score data, transaction records, and linked profiles.
+    </p>
+
+    <form id="deleteForm" onsubmit="return handleDelete(event)">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Registered Email" required>
+        <input type="text" id="phone" placeholder="Registered Phone Number" required>
+        <textarea id="reason" placeholder="Reason for leaving (optional)"></textarea>
+        <button type="submit">Request Account Deletion</button>
+    </form>
+
+    <div class="warning">
+        ⚠️ This action is irreversible.  
+        Some data may be retained temporarily if required by law or fraud investigations.
+    </div>
+</div>
+
+<script>
+    function handleDelete(event) {
+        event.preventDefault();
+
+        document.body.innerHTML = `
+            <h1 style="
+                text-align:center;
+                margin-top:20%;
+                font-family:Arial, sans-serif;
+                color:#333;">
+                Your account deletion request has been received.<br><br>
+                Our team will verify and process it within 7 working days.
+            </h1>
+        `;
+    }
+</script>
+
+</body>
+</html>
